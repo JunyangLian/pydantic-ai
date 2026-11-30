@@ -47,6 +47,7 @@ from pydantic_ai._run_context import RunContext
 from pydantic_ai._warnings import PydanticAIDeprecationWarning
 from pydantic_ai.capabilities import AbstractCapability
 from pydantic_ai.capabilities.instrumentation import Instrumentation
+from pydantic_ai.exceptions import ModelAPIError
 from pydantic_ai.messages import (
     CapabilityInstructionSource,
     CapabilityLoadDeltaPart,
@@ -3562,8 +3563,6 @@ async def test_instrumented_model_records_the_request_when_it_fails(capfire: Cap
     The span of a request that never produced a response is the one most worth reading, so the
     request side is recorded even though there is no output message to pair it with.
     """
-    from pydantic_ai.exceptions import ModelAPIError
-
     model = InstrumentedModel(RefusingModel(), InstrumentationSettings())
 
     with pytest.raises(ModelAPIError):
